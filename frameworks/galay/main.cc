@@ -33,10 +33,8 @@ std::optional<std::int32_t> parse_operand(std::string_view value)
 Task<HttpResponseResult> baseline(HttpRequest request)
 {
     const auto& query = request.header().args();
-    const auto left = query.find("a");
-    const auto right = query.find("b");
-    const auto first = left == query.end() ? std::nullopt : parse_operand(left->second);
-    const auto second = right == query.end() ? std::nullopt : parse_operand(right->second);
+    const auto first = parse_operand(query.get("a"));
+    const auto second = parse_operand(query.get("b"));
     const auto body = request.header().method() == HttpMethod::POST
         ? parse_operand(request.body_str()) : std::optional<std::int32_t>{0};
 
