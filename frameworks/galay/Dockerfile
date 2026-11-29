@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 ENV CXX=g++-14
 
-ARG GALAY_REF=4bd05e43309314746f9a7663b10e608cada32826
+ARG GALAY_REF=db8bea840c89ed84b669c8d7189af66a29df54fc
 WORKDIR /src/galay
 RUN curl -fLSs --retry 3 "https://codeload.github.com/gzj-creator/galay/tar.gz/${GALAY_REF}" -o /tmp/galay.tar.gz \
     && tar -xzf /tmp/galay.tar.gz --strip-components=1 \

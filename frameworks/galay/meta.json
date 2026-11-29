@@ -10,7 +10,7 @@
     "response": true
   },
   "engine": "galay-kernel",
-  "description": "C++23 coroutine HTTP server using Galay's default epoll backend on Linux, built-in routing, and HTTP/1.1 request and response APIs.",
+  "description": "C++23 coroutine HTTP server using Galay's epoll backend on Linux, built-in routing, and HTTP/1.1 request and response APIs.",
   "repo": "https://github.com/gzj-creator/galay",
   "enabled": true,
   "tests": ["baseline"],
