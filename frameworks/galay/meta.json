@@ -10,9 +10,20 @@
     "response": true
   },
   "engine": "galay-kernel",
-  "description": "C++23 coroutine HTTP server using Galay's epoll backend on Linux, built-in routing, and HTTP/1.1 request and response APIs.",
+  "description": "C++23 coroutine HTTP/1.1 & HTTPS server using Galay's io_uring/epoll backend on Linux, built-in routing, and request/response APIs.",
   "repo": "https://github.com/gzj-creator/galay",
   "enabled": true,
-  "tests": ["baseline"],
+  "tests": [
+    "baseline",
+    "limited-conn",
+    "async",
+    "connections-1m",
+    "connections-1m-tls",
+    "latency-10k",
+    "latency-1m",
+    "json-comp",
+    "json-tls",
+    "8gbit"
+  ],
   "maintainers": ["gzj-creator"]
 }
