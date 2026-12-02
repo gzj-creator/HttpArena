@@ -253,7 +253,8 @@ Task<HttpResponseResult> json_handler(HttpRequest request)
     };
     std::string body = payload.dump();
 
-    auto builder = Http1_1ResponseBuilder::ok().content_type("application/json");
+    auto builder = Http1_1ResponseBuilder::ok();
+    builder.content_type("application/json");
     const std::string ae = request.header().header_pairs().get_value("Accept-Encoding");
     if (!ae.empty()) {
         if (accepts_encoding(ae, "br")) {
