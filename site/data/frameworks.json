@@ -155,7 +155,7 @@
   },
   "aspnet-minimal": {
     "dir": "aspnet-minimal",
-    "description": "Minimal ASP.NET Core server using .NET 10 with Kestrel and minimal API routing.",
+    "description": "Minimal ASP.NET Core server using .NET 11 with Kestrel and minimal API routing.",
     "repo": "https://github.com/dotnet/aspnetcore",
     "type": "flagship",
     "engine": "kestrel",
@@ -169,7 +169,7 @@
     "variants": [
       {
         "dir": "aspnet-grpc",
-        "description": "ASP.NET Core gRPC server using .NET 10 preview with Kestrel.",
+        "description": "ASP.NET Core gRPC server using .NET 11 with Kestrel.",
         "repo": "https://github.com/dotnet/aspnetcore",
         "type": "flagship",
         "engine": "kestrel",
@@ -177,27 +177,13 @@
       },
       {
         "dir": "aspnet-websocket",
-        "description": "ASP.NET Core WebSocket echo server using .NET 10 preview with Kestrel and minimal API.",
+        "description": "ASP.NET Core WebSocket echo server using .NET 11 with Kestrel and minimal API.",
         "repo": "https://github.com/dotnet/aspnetcore",
         "type": "flagship",
         "engine": "kestrel",
         "mode": "standard"
       }
     ]
-  },
-  "aspnet-minimal-11": {
-    "dir": "aspnet-minimal-11",
-    "description": "aspnet-minimal on .NET 11 preview 7 with runtime async on: the same minimal API source and Kestrel, built with runtime-async=on so the runtime suspends and resumes async methods itself instead of compiler state machines. Exists to measure that one switch against aspnet-minimal.",
-    "repo": "https://github.com/dotnet/aspnetcore",
-    "type": "flagship",
-    "engine": "kestrel",
-    "mode": "standard",
-    "completeness": {
-      "routing": true,
-      "middleware": true,
-      "request": true,
-      "response": true
-    }
   },
   "aspnet-minimal-ioxide": {
     "dir": "aspnet-minimal-ioxide",
@@ -215,7 +201,7 @@
   },
   "aspnet-minimal-satorigc": {
     "dir": "aspnet-minimal-satorigc",
-    "description": "Minimal ASP.NET Core server using .NET 10 with Kestrel and minimal API routing, published self-contained with the Satori GC.",
+    "description": "Minimal ASP.NET Core server using .NET 11 with Kestrel and minimal API routing, published self-contained with the Satori GC.",
     "repo": "https://github.com/dotnet/aspnetcore",
     "type": "experimental",
     "engine": "kestrel",
@@ -283,6 +269,20 @@
       "response": true
     }
   },
+  "barejs": {
+    "dir": "barejs",
+    "description": "JIT-specialized web framework for Bun with zero-allocation context pooling, built-in compression middleware, static file handler, and native WebSocket routing.",
+    "repo": "https://github.com/xarhang/bareJS",
+    "type": "emerging",
+    "engine": "bun",
+    "mode": "standard",
+    "completeness": {
+      "routing": true,
+      "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
   "beskar-websocket": {
     "dir": "beskar-websocket",
     "description": "High-performance WebSocket echo server built with Beskar.Networking.",
@@ -319,6 +319,20 @@
     "type": "flagship",
     "engine": "gunicorn",
     "mode": "tuned",
+    "completeness": {
+      "routing": true,
+      "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
+  "BT-YE": {
+    "dir": "btye",
+    "description": "C++23 framework for HTTP/2 services on hidi: an actor per core, coroutines, server and client generated from an OpenAPI spec by svarg. Serves h2 on :8443 and h2c (prior knowledge) on :8082.",
+    "repo": "https://github.com/kelbon/BT-YE",
+    "type": "experimental",
+    "engine": "hidi",
+    "mode": "standard",
     "completeness": {
       "routing": true,
       "middleware": true,
@@ -413,7 +427,7 @@
   },
   "cinatra": {
     "dir": "cinatra",
-    "description": "cinatra C++20 coroutine HTTP server, one event loop per available CPU and native SO_REUSEPORT acceptors. JSON through bundled iguana and cinatra's streaming response API with built-in gzip. Request-local PMR storage avoids copying immutable dataset strings. Native HTTP/1.1 TLS and WebSocket listeners.",
+    "description": "cinatra C++20 coroutine HTTP server with one event loop per available CPU and native SO_REUSEPORT acceptors. Buffered JSON through iguana, gzip compression, and native HTTP/1.1 TLS and WebSocket listeners.",
     "repo": "https://github.com/qicosmos/cinatra",
     "type": "flagship",
     "engine": "Asio / async_simple",
@@ -448,7 +462,7 @@
   },
   "cpeak": {
     "dir": "cpeak",
-    "description": "Cpeak for Rust is an HTTP framework on hyper with one single-threaded Tokio event loop per core. Default configuration: routing, path and query parameters through the Cpeak API, JSON through res.json() (sonic-rs), Cpeak's built-in compression (gzip or brotli, per request), cpeak::sleep() for the waits and Cpeak's https option (rustls) for TLS.",
+    "description": "Cpeak for Rust is an HTTP framework on hyper with one single-threaded Tokio event loop per core. Routing, path and query parameters through the Cpeak API, JSON through res.json() (sonic-rs), Cpeak's built-in compression (gzip or brotli, per request; gzip set to level 1), cpeak::sleep() for the waits and Cpeak's https option (rustls) for TLS.",
     "repo": "https://github.com/Cododev-Technology/cpeak/tree/main/rust",
     "type": "emerging",
     "engine": "hyper",
@@ -520,6 +534,20 @@
     "completeness": {
       "routing": true,
       "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
+  "doba": {
+    "dir": "doba",
+    "description": "A high-performance, transport- and protocol-agnostic C++20 server framework.",
+    "repo": "https://github.com/martianlabs/doba",
+    "type": "experimental",
+    "engine": "doba",
+    "mode": "standard",
+    "completeness": {
+      "routing": true,
+      "middleware": false,
       "request": true,
       "response": true
     }
@@ -604,7 +632,7 @@
   },
   "effinitive": {
     "dir": "effinitive",
-    "description": "Ultra-high-performance custom HTTP server for .NET 10 \u2014 built from scratch for maximum speed.",
+    "description": "Ultra-high-performance custom HTTP server for .NET 11 \u2014 built from scratch for maximum speed.",
     "repo": "https://github.com/HBartosch/Effinitive",
     "type": "experimental",
     "engine": "effinitive",
@@ -674,7 +702,7 @@
   },
   "fastendpoints": {
     "dir": "fastendpoints",
-    "description": "FastEndpoints (REPR-pattern endpoint framework on ASP.NET Core) using .NET 10 with Kestrel.",
+    "description": "FastEndpoints (REPR-pattern endpoint framework on ASP.NET Core) using .NET 11 with Kestrel.",
     "repo": "https://github.com/FastEndpoints/FastEndpoints",
     "type": "flagship",
     "engine": "kestrel",
@@ -1175,6 +1203,13 @@
       "response": true
     }
   },
+  "hidi": {
+    "dir": "hidi",
+    "description": "C++20 HTTP/2 client/server library on coroutines (kelcoro). Serves h2 on :8443 and h2c (prior knowledge) on :8082.",
+    "repo": "https://github.com/kelbon/hidi",
+    "type": "engine",
+    "engine": "hidi"
+  },
   "hirundo": {
     "dir": "hirundo",
     "description": "Minimal Hirundo engine benchmark pinned to the upstream Helidon/Nima Ring adapter with HTTP/1.1, TLS, HTTP/2, H2c, and WebSocket support.",
@@ -1658,6 +1693,48 @@
       "response": true
     }
   },
+  "mojo-http": {
+    "dir": "mojo-http",
+    "description": "mojo-http, built with Mojo 1.2.0 and its own compiler patches: its own HTTP/1.1, HTTP/2, HTTP/3 (QUIC), TLS 1.3 (AWS-LC primitives) and WebSocket implementations, routing through mojo_http's Router, static files through its Static handler (a per-worker cache that follows the disk, pre-compressed .br/.gz twins), JSON through the API layer's writer, gzip through its Compress wrapper (deflate in Mojo), fortunes through its template engine (Vue's template syntax, compiled when loaded, escaped by default), gRPC unary calls (its own protobuf codec, trailers over HTTP/2), PostgreSQL through its own driver (wire protocol, SCRAM, prepared statements, pipelined worker-local pools), one worker per CPU. The gateway and production-stack profiles run this image behind a proxy: mojo-http_caddy and mojo-http_nginx.",
+    "repo": "https://github.com/drobertson-dev/mojo-http",
+    "type": "experimental",
+    "engine": "mojo-http",
+    "mode": "standard",
+    "completeness": {
+      "routing": true,
+      "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
+  "mojo-http + Caddy": {
+    "dir": "mojo-http_caddy",
+    "description": "The mojo-http entry's image, unchanged, behind Caddy 2.10 for the gateway profiles: Caddy terminates TLS with HTTP/2 and HTTP/3 on 8443 and serves /static from disk with its .br/.gz twins; /baseline2, /json and /async-db go to mojo-http on 127.0.0.1:8080 over pooled HTTP/1.1.",
+    "repo": "https://github.com/drobertson-dev/mojo-http",
+    "type": "experimental",
+    "engine": "mojo-http",
+    "mode": "standard",
+    "completeness": {
+      "routing": true,
+      "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
+  "mojo-http + nginx": {
+    "dir": "mojo-http_nginx",
+    "description": "The mojo-http entry's image, unchanged, behind stock nginx. gateway-64 and gateway-h3: nginx terminates TLS with HTTP/2 (and HTTP/3 through its http_v3_module) on 8443 and serves /static from disk with its .gz twins; /baseline2, /json and /async-db go to mojo-http on 127.0.0.1:8080 over pooled HTTP/1.1. production-stack: nginx terminates TLS and HTTP/2 on 8443, serves /static, checks each /api request's JWT through HttpArena's shared authsvc (auth_request) and proxies /public and /api to mojo-http on 127.0.0.1:8080. Reads go through a process-wide in-memory cache (mojo_http.cache), then Redis (its own RESP client, mojo_http.redis), then PostgreSQL; a POST updates the row and drops both cached copies.",
+    "repo": "https://github.com/drobertson-dev/mojo-http",
+    "type": "experimental",
+    "engine": "mojo-http",
+    "mode": "standard",
+    "completeness": {
+      "routing": true,
+      "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
   "mojolicious": {
     "dir": "mojolicious",
     "description": "Mojolicious 9 on Mojo::Server::Prefork, the server hypnotoad runs, one worker per core. Routing through Mojolicious::Lite, JSON through Mojo::JSON, gzip through the renderer's own compression.",
@@ -1681,7 +1758,7 @@
   },
   "morojs": {
     "dir": "morojs",
-    "description": "MoroJS 1.8 on its native HTTP engine (@morojs/engine), clustered by the framework itself with one worker thread per core sharing the port through SO_REUSEPORT. Routing, path and query parameters and body parsing through the Moro request, JSON through res.json, compression (brotli quality 3 or gzip level 3 as the client accepts, one reused encoder per setting per worker, handed to the engine's own response path by the route middleware), static files from the built-in middleware's in-memory cache and the cache-aside through the built-in cache adapters, WebSockets through the engine's own RFC 6455 support, upgrades included, HTTP/2 through the engine's own implementation (ALPN h2 on TLS, prior knowledge on cleartext), TLS through the BoringSSL bundled with the engine.",
+    "description": "MoroJS 1.9 on its native HTTP engine (@morojs/engine), with the framework's own clustering for multi-core scaling.",
     "repo": "https://github.com/Moro-JS/moro",
     "type": "emerging",
     "engine": "@morojs/engine",
@@ -1898,7 +1975,7 @@
   },
   "ntex": {
     "dir": "ntex",
-    "description": "ntex 4 on its native runtime. Routing and extractors through ntex::web, JSON through HttpResponse::json. Static files served from disk per request, choosing a pre-compressed .br/.gz sibling off Accept-Encoding. async-db with deadpool's unmanaged pool (sized from DATABASE_MAX_CONN). fortunes rendered through an Askama template. json-tls and static-tls over HTTP/1.1 with rustls on 8081.",
+    "description": "ntex 4 on its native runtime. Routing and extractors through ntex::web, JSON through HttpResponse::json. Static files served from disk per request, choosing a pre-compressed .br/.gz sibling off Accept-Encoding. async-db with deadpool's unmanaged pool (sized from DATABASE_MAX_CONN). fortunes rendered through a sailfish template. json-tls and static-tls over HTTP/1.1 with rustls on 8081.",
     "repo": "https://github.com/ntex-rs/ntex",
     "type": "flagship",
     "engine": "ntex",
@@ -2529,7 +2606,7 @@
   },
   "sober": {
     "dir": "sober",
-    "description": "Sober's standard library HTTP/1.1 server (std/http on std/net, TLS 1.3 from std/tls), default configuration. One task per connection; one io_uring and one SO_REUSEPORT listener per worker \u2014 each worker accepts on its own ring and runs the connection itself (epoll fallback), with workers pinned one per CPU. Routes are a plain table ([]http.Route with method, :param / *rest patterns, Mount / Merge, before / after middleware), JSON through std/json, gzip through the built-in compression: option of the server. /async-db through std/pg, the standard library's own PostgreSQL client (wire protocol 3.0, extended query, SCRAM-SHA-256) and its connection pool (pg.OpenPool / pg.With) sized from DATABASE_MAX_CONN. Static ELF with no libc, FROM scratch.",
+    "description": "Sober's standard library HTTP server (std/http on std/net, TLS 1.3 from std/tls), default configuration: HTTP/1.1, and HTTP/2 with prior knowledge (h2c) on 8082 where each stream runs its handler in its own task. One task per connection; one io_uring and one SO_REUSEPORT listener per worker \u2014 each worker accepts on its own ring and runs the connection itself (epoll fallback), with workers pinned one per CPU. Routes are a plain table ([]http.Route with method, :param / *rest patterns, Mount / Merge, before / after middleware), JSON through std/json, gzip through the built-in compression: option of the server. /async-db through std/pg, the standard library's own PostgreSQL client (wire protocol 3.0, extended query, SCRAM-SHA-256) and its connection pool (pg.OpenPool / pg.With) sized from DATABASE_MAX_CONN. Static ELF with no libc, FROM scratch.",
     "repo": "https://github.com/sober-lang/sober",
     "type": "experimental",
     "engine": "std/http",
@@ -2899,7 +2976,7 @@
   },
   "valk": {
     "dir": "valk",
-    "description": "Valk's standard library HTTP/1.1, HTTP/2 and WebSocket server (io_uring with epoll fallback), built-in router, JSON serializer, static file server and response compression.",
+    "description": "Valk's standard library HTTP/1.1, HTTP/2, HTTP/3 and WebSocket server (io_uring with epoll fallback), built-in router, JSON serializer, template engine, static file server, response compression, valk-grpc, valk-postgres and valk-protobuf.",
     "repo": "https://github.com/valk-lang/valk",
     "type": "experimental",
     "engine": "valk.http",
@@ -3005,6 +3082,20 @@
       "response": true
     }
   },
+  "vertx-graalvm": {
+    "dir": "vertx-graalvm",
+    "description": "The vertx entry on Oracle GraalVM 25 in JIT mode: the same code and JVM flags, run on HotSpot with the Graal compiler (libgraal, the distribution default) in place of C2. Eclipse Vert.x 5 with vertx-web on Netty's epoll transport, one Vert.x instance with its own SO_REUSEPORT listener per core. Routing and query/path params through the Router API, JsonObject serialization, gzip through the server compression option, TLS through BoringSSL (netty-tcnative).",
+    "repo": "https://github.com/eclipse-vertx/vert.x",
+    "type": "flagship",
+    "engine": "Netty",
+    "mode": "standard",
+    "completeness": {
+      "routing": true,
+      "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
   "vertx": {
     "dir": "vertx",
     "description": "Eclipse Vert.x 5 with vertx-web on Netty's epoll transport, one Vert.x instance with its own SO_REUSEPORT listener per core. Routing and query/path params through the Router API, JsonObject serialization, gzip through the server compression option, TLS through BoringSSL (netty-tcnative).",
@@ -3035,7 +3126,7 @@
   },
   "viltrum": {
     "dir": "viltrum",
-    "description": "HTTP framework for V with its own engine: one SO_REUSEPORT epoll worker per CPU, pipelined responses batched into one write, and no allocation per request inside the framework (CI-enforced). Router with :params, middleware chain (c.next()), compile-time JSON encoder, gzip middleware on its own DEFLATE encoder, static files with ETag, ranges and precompressed .br/.gz copies. TLS 1.3 on the same workers: the common handshake (X25519, RSA-PSS) and the AES-GCM records on its own code, the rest on mbedtls, the TLS library V ships; certificates reloaded when the files change. HTTP/2 on the same workers and through the same router and Ctx: over TLS by ALPN and cleartext with prior knowledge, its own HPACK, flow control and RFC 9113 limits. WebSocket (RFC 6455) on the same workers, messages handed over as views into the read buffer. Request framing is smuggling-hardened (Content-Length and chunked) and fuzzed in CI. Default configuration.",
+    "description": "HTTP framework for V with its own engine: one SO_REUSEPORT epoll worker per CPU, pipelined responses batched into one write, and no allocation per request inside the framework (CI-enforced). Router with :params, middleware chain (c.next()), compile-time JSON encoder, gzip middleware on its own DEFLATE encoder, static files with ETag, ranges and precompressed .br/.gz copies. TLS 1.3 on the same workers: the common handshake (X25519, RSA-PSS) and the AES-GCM records on its own code, the rest on mbedtls, the TLS library V ships; certificates reloaded when the files change. HTTP/2 on the same workers and through the same router and Ctx: over TLS by ALPN and cleartext with prior knowledge, its own HPACK, flow control and RFC 9113 limits. WebSocket (RFC 6455) on the same workers, messages handed over as views into the read buffer. A quiet connection holds no buffers (they are lent per event). Request framing is smuggling-hardened (Content-Length and chunked) and fuzzed in CI. async-db and fortunes park the request (Ctx.suspend) while the entry's own Postgres wire client (no libpq) runs the query; fortunes renders with V's compile-time templates. Default configuration.",
     "repo": "https://github.com/Tuntii/viltrum",
     "type": "experimental",
     "engine": "viltrum",
